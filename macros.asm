@@ -138,7 +138,7 @@ handValueDone:
 	# prints user balance
 	printBalance()
 	
-	print("\n\nHow much do you want to wager? NOTE: you must wager at least $5 to PLAY. ")
+	print("\n\nHow much do you want to wager? NOTE: your wager must be at least $5 to PLAY but CANNOT be greater than your balance. ")
 	
 	# wagered value will be stored in $s2
 	li $v0, 5
