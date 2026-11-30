@@ -14,5 +14,5 @@ It is meant for the user to be hooked and to achieve the highest score possible.
 
 1. Download MARS 4_5. Follow the instructions for setup.
 2. Open up MARS & click on assemble.
-3. Then click on the green "run" button 
+3. Then click on the green "run" button. 
 4. Throughout the game, the player will frequently be asked to type into the console on MARS to advance the game. Some examples of using inputs include typing integers such as 1 or 2.
