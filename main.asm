@@ -240,6 +240,15 @@ playerWon:
 		add $s1, $s1, $s2
 		add $s1, $s1, $s2
 		j continuePlayingPrompt
+		
+playerLose:
+		print("\nDealer wins!")
+		j continuePlayingPrompt
+		
+playerTie:
+		print("\nPush! You tied.")
+		add $s1, $s1, $s2 # return wager to balance
+		j continuePlayingPrompt
 
 # jumps here if player makes invalid wager
 invalidWager:
@@ -269,17 +278,21 @@ dealerTurn:
 		jal drawCard
 dealerDrawsMore:
 		# dealer draws more cards if hand total less than 17 and stands otherwise
-		blt $s4, 17, drawCard 
-		blt $s4, 17, dealerDrawsMore
-
+		blt $s4, 17, drawCard
+		blt $s4, 17, dealerDrawsMore # keep drawing if less than 17
+		j dealerDone
+		
+dealerDone:
 		print("\nDealer total: ")
 
 		li $v0, 1
 		move $a0, $s4
 		syscall
 
-		bgt $s4, 21, playerWon
-		bgt $s3, $s4, playerWon
+		bgt $s4, 21, playerWon # if dealer busts
+		bgt $s3, $s4, playerWon # if player gets more than dealer
+		bgt $s4, $s3, playerLose # if player gets less than dealer
+		beq $s4, $s3, playerTie # if player and dealer tie
 		print("\nThe Dealer won.")
 
 continuePlayingPrompt:
