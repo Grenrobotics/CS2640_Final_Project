@@ -31,13 +31,6 @@ King: .asciiz "King"
 
 ranks: .word Ace, Two, Three, Four, Five, Six, Seven, Eight, Nine, Ten, Jack, Queen, King
 
-# ADDED: Display messages
-playerTotalText: .asciiz "\nPlayer total: "
-dealerTotalText: .asciiz "\nDealer total: "
-newLine: .asciiz "\n"
-ofText: .asciiz " of "
-pushMessage: .asciiz "\nPush! Dealer and player tie! No money is made or lost!"
-
 .text
 
 main:
@@ -145,9 +138,7 @@ playerWon:
 	add $s1, $s1, $s2
 	j continuePlayingPrompt
 push:
-	li $v0, 4
-	la $a0, pushMessage
-	syscall
+	print("\nPush! Dealer and player tie! No money is made or lost!")
 
 	# Return original wager
 	add $s1, $s1, $s2
