@@ -198,8 +198,7 @@ continuePlayingPrompt:
 
 	print("\nWould you like to continue playing? 1(yes) 2(no): ")
 
-	li $v0, 5
-	syscall
+	getUserInput()
 	beq $v0, 1, roundLoop
 	beq $v0, 2, exit
 

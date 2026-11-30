@@ -118,8 +118,7 @@ handValueDone:
 	print("\n\nWanna play some Blackjack 1(Yes) 2(No)?: ")
 	
 	# the value of 1 or 2 will be stored in $s0
-	li $v0, 5
-	syscall 
+	getUserInput()
 	move $s0, $v0 
 
 	print("\n")
@@ -164,7 +163,40 @@ handValueDone:
 	print("Do you want to hit or stand?\nPlease type 1 for hit or 2 for stand: ")
 	
 	# store value into $s5
-	li $v0, 5
-	syscall
+	getUserInput()
 	move $s5, $v0
+.end_macro
+
+# gets user input and validates its a digit, then returns the digit in $v0. returns -1 in $v0 if not a digit
+# only gets a single digit, not multiple digits such as 100 or 56.
+.macro getUserInput()
+.data
+	buffer: .space 64
+
+.text
+	# get user input
+	li $v0, 8
+	la $a0, buffer
+	li $a1, 64
+	syscall
+
+	# using a0 and a1 registers because temp and save registers are used for other things inside main file
+	la $a0, buffer
+	lb $a0, 0($a0) # load first byte
+	
+	# ascii codes for 0-9
+	li $a1, 48
+	li $a2, 57
+	
+	blt $a0, $a1, invalid
+	bgt $a0, $a2, invalid
+
+	sub $v0, $a0, $a1 #convert asciiz byte to int byte representation of int
+
+	j finish
+
+invalid:
+	li $v0, -1 # first char not an int
+
+finish:
 .end_macro
