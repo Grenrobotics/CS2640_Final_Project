@@ -39,7 +39,7 @@ main:
         li $s4, 0
 
         # Starting balance
-        li $s1, 1000000
+        li $s1, 100
 
         welcome()
 
